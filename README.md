@@ -42,7 +42,7 @@ It Features 4 mx-cherry switches with a TFT Display and a buzzer to play the sou
 
 ## Bill of Materials (BOM)
 
-| Qty | Item | Description | Approx. Unit Price | Vendor / Source Link |
+| Qty | Item | Description | Unit Price | Vendor / Source Link |
 | :---: | :--- | :--- | :---: | :---: |
 | **1x** | **Seeed XIAO ESP32-C3** | Microcontroller with Wi-Fi & Bluetooth 5.0 | $4.90 | [Seeed Studio](https://www.seeedstudio.com/XIAO-ESP32C3-p-5432.html) |
 | **1x** | **2.25" TFT Screen** | ST7789 / ST779 SPI Color LCD Display | $4.98 | [BuyDisplay](https://www.buydisplay.com/2-25-inch-tft-serial-spi-76x284-lcd-display-module-w-st7789p3) |
@@ -54,7 +54,7 @@ It Features 4 mx-cherry switches with a TFT Display and a buzzer to play the sou
 | **4x** | **Screw M3x8mm** | M3 Button/Socket Head Cap Screws | $1.22  | [Bambu Lab](https://eu.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs?srsltid=AYCX9vKYVgUzxCiqwXrXZNEc4Cc6yveX-dmWqXt5I9FvBIE3AEr04nx1&id=48671486935388)  |
 | **4x** | **Screw M3x16mm** | M3 Button/Socket Head Cap Screws | $1.22  | [Bambu Lab](https://eu.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs?srsltid=AYCX9vJBDLkOy5zc--5BTCBXapK7u9c55hmlFBED_ZB8JgY1bNBfUbOQ&id=48671487066460)|
 
-> **Estimated Total Cost:** $31 (excluding bulk hardware packs and shipping).
+> **Total Cost:** $31 (excluding bulk hardware packs and shipping).
 
 
 ## Firmware
