@@ -1,10 +1,19 @@
-Qty,Item,Description,Approx. Unit Price,Vendor / Source Link
-1x,Seeed XIAO ESP32-C3,Microcontroller with Wi-Fi & Bluetooth 5.0,$5.40 - $6.50,https://www.seeedstudio.com/XIAO-ESP32C3-p-5432.html
-1x,"2.25"" TFT Screen",ST7789 / ST779 SPI Color LCD Display,$3.50 - $6.00,https://www.buydisplay.com/2-25-inch-tft-serial-spi-76x284-lcd-display-module-w-st7789p3
-4x,MX-Style Switches,"Mechanical Switches (Cherry MX, Gateron, Outemu, etc.)",$0.25 - $0.50 ea,https://www.adafruit.com
-4x,White Blank DSA Keycaps,PBT/ABS Keycaps with DSA profile (1U size),$0.30 - $0.60 ea,https://flashquark.com
-1x,3.3V Piezo Buzzer,Active or Passive 3.3V Buzzer Module,$1.00 - $2.50,https://www.adafruit.com
-1x,Jumper Wires (Female-Female),20cm Dupont cables (pack or individual strands),$1.50 (pack),https://www.amazon.com
-8x,Heat-Set Inserts M3x5x4,"Brass threaded inserts for 3D prints (M3 inner, 5mm OD, 4mm L)",$0.10 ea,https://cnckitchen.store
-4x,Screw M3x8mm,M3 Button/Socket Head Cap Screws,$0.05 ea,https://www.mcmaster.com
-4x,Screw M3x16mm,M3 Button/Socket Head Cap Screws,$0.05 ea,https://www.mcmaster.com
+Item,Used per clock,Purchase unit,Estimated USD,Source URL
+XIAO ESP32C3,1 board,1 board,4.99,https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html
+ER-TFTM2.25-1 with pin header,1 module,1 module,4.83,https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi
+Kailh White MX switches,4 switches,10 pack,6.95,https://www.adafruit.com/product/4955
+Translucent MX keycaps,4 caps,10 pack,4.95,https://www.adafruit.com/product/4956
+PS1240 passive piezo,1 piezo,1 piezo,1.50,https://www.adafruit.com/product/160
+Female header 2.54 mm,1 × 8 positions,5 strips of 36,2.95,https://www.adafruit.com/product/598
+Male-to-female leads 75 mm,8 leads,20 pack,1.95,https://www.adafruit.com/product/1953
+M3×5×4 brass inserts,8 inserts,100 pack,10.89,https://cnckitchen.store/products/made-for-voron-gewindeeinsatz-threaded-insert-m3x5x4-100-stk-pcs
+M3×8 low-head TX10,4 screws,25 pack,6.60,https://cnckitchen.store/products/schraube
+M3×16 low-head TX10,4 screws,25 pack,6.60,https://cnckitchen.store/products/schraube
+Clock PCB,1 board,5-board estimate,2.00,https://jlcpcb.com/quote
+Printed case,1 top and 1 base,PLA allowance,2.00,https://github.com/iloveadrenaline/Minimalistic-Alarm-Clock/tree/main/Production
+Shipping to Romania – Seeed,1 order,allowance,8.00,https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html
+Shipping to Romania – BuyDisplay,1 order,allowance,8.00,https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi
+Shipping to Romania – Adafruit,1 order,allowance,20.00,https://www.adafruit.com/product/4955
+Shipping to Romania – CNC Kitchen,1 order,allowance,9.79,https://cnckitchen.store/policies/shipping-policy
+Shipping to Romania – PCB,1 order,allowance,7.00,https://jlcpcb.com/quote
+Total incl. shipping,,,109.00,

@@ -1,105 +1,87 @@
-# Minimalistic-Alarm-Clock
+# Minimalistic Alarm Clock
 
-A 4-key alarm clock built by me on a Seeed XIAO Esp32-C3. Submitted to Hack Club's **Phantom** You Ship, We Ship program.
+A four-key desk clock with a 60° display, designed around the Seeed XIAO ESP32C3. I wanted the time and alarm setting to be visible together, with physical keys for adjustments.
+
+**Status — pre-build.** I have designed the board and enclosure. I have yet to assemble the clock or test the firmware on the hardware.
 
 <img width="843" height="581" alt="Captură de ecran 2026-10-18 183512" src="https://github.com/user-attachments/assets/ee764963-3baf-4e60-a6ae-8652da0faae0" />
 
+[Onshape assembly](https://cad.onshape.com/documents/6fedfa32d8549fedebcc7a2f/w/9888169672ce6c286769ae5b/e/3693f4b94f23b41e8b603b94) · [PCB](PCB/clock.kicad_pcb) · [Schematic](PCB/clock.kicad_sch) · [Firmware](Firmware/clock_firmware.ino) · [CSV](bill_of_materials.csv)
 
+## Bill of materials
 
----
+**Estimated USD 109.00 delivered to Romania** = $56.21 for purchases and printing + $52.79 in shipping allowances. Each row budgets one purchase unit, even when only part of a pack is used. [Download the same figures as CSV](bill_of_materials.csv).
 
-## Overview
+| Item and source | Used per clock | Purchase unit | Est. USD |
+|---|---:|---|---:|
+| [XIAO ESP32C3](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) | 1 board | 1 board | $4.99 |
+| [ER-TFTM2.25-1 with pin header](https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi) | 1 module | 1 module | $4.83 |
+| [Kailh White MX switches](https://www.adafruit.com/product/4955) | 4 switches | 10 pack | $6.95 |
+| [Translucent MX keycaps](https://www.adafruit.com/product/4956) | 4 caps | 10 pack | $4.95 |
+| [PS1240 passive piezo](https://www.adafruit.com/product/160) | 1 piezo | 1 piezo | $1.50 |
+| [Female header 2.54 mm](https://www.adafruit.com/product/598) | 1 × 8 positions | 5 strips of 36 | $2.95 |
+| [Male-to-female leads 75 mm](https://www.adafruit.com/product/1953) | 8 leads | 20 pack | $1.95 |
+| [M3×5×4 brass inserts](https://cnckitchen.store/products/made-for-voron-gewindeeinsatz-threaded-insert-m3x5x4-100-stk-pcs) | 8 inserts | 100 pack | $10.89 |
+| [M3×8 low-head TX10](https://cnckitchen.store/products/schraube) | 4 screws | 25 pack | $6.60 |
+| [M3×16 low-head TX10](https://cnckitchen.store/products/schraube) | 4 screws | 25 pack | $6.60 |
+| [Clock PCB](https://jlcpcb.com/quote) | 1 board | 5-board estimate | $2.00 |
+| [Printed case](https://github.com/iloveadrenaline/Minimalistic-Alarm-Clock/tree/main/Production) | 1 top and 1 base | PLA allowance | $2.00 |
+| [Shipping to Romania – Seeed](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) | 1 order | allowance | $8.00 |
+| [Shipping to Romania – BuyDisplay](https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi) | 1 order | allowance | $8.00 |
+| [Shipping to Romania – Adafruit](https://www.adafruit.com/product/4955) | 1 order | allowance | $20.00 |
+| [Shipping to Romania – CNC Kitchen](https://cnckitchen.store/policies/shipping-policy) | 1 order | allowance | $9.79 |
+| [Shipping to Romania – PCB](https://jlcpcb.com/quote) | 1 order | allowance | $7.00 |
+| **Total incl. shipping** | | | **$109.00** |
 
-This is a compact alarm clock designed by me, around the XIAO Esp32-C3 microcontroller. We'll,  it's not the best but it's made by me.
-It Features 4 mx-cherry switches with a TFT Display and a buzzer to play the sounds.
-**CAD Link**: https://cad.onshape.com/documents/6fedfa32d8549fedebcc7a2f/w/9888169672ce6c286769ae5b/e/3693f4b94f23b41e8b603b94
+These are planning figures. Shipping links lead to the relevant supplier or quote page. Check carts with a Romanian delivery address before ordering. Taxes, import fees and postal handling may add to the total. The CNC Kitchen allowance uses €1 ≈ $1.10, €9.90 per insert pack, €6 per screw pack as a baseline and €8.90 for shipping. Select both screw lengths separately and check the variant prices. The PCB and PLA amounts assume a standard small-board run and access to a printer. I assume a USB-C data cable, soldering tools and solder are available.
 
-## Features
+For a lower-cost build, source the eight inserts and eight screws locally or share the packs. The linked low-head screws and translucent keycaps are proposed substitutes. Check head clearance and key travel in CAD. If the CNC Kitchen link opens the storefront, search for **VORON M3x5x4** (5 mm outside diameter, 4 mm length).
 
--4 Mechanical Switches
+## Assembly
 
+1. **Check fit first.** Compare the [assembly](CAD/Alarm_Clock_Assembly.step) with the 30 × 63 mm [display module and pinout](https://www.buydisplay.com/download/manual/ER-TFTM2.25-1_Datasheet.pdf). Use the breakout with an eight-pin header, not the bare panel. Check clearance behind the tilted face, cable reach and the USB port. Print the [base](Production/Clock_Base.stl) and [top](Production/Clock_Top.stl) at actual size.
+2. **Make the board.** Inspect the outline, holes and copper in the fabricator preview before ordering [the Gerber ZIP](Production/gerbers.zip). Dry-fit all components. With power disconnected, align U1 by its GND and 3V3 pads and solder the XIAO to the matching pads. Fit an eight-position section of the female strip at J1. Sacrifice the adjacent position when trimming the strip.
+3. **Fit the controls.** Align SW1–SW4 squarely with the cover before soldering. Match the passive piezo to BZ1 and verify the 7.6 mm pad spacing before fitting. Check for solder bridges and a short between 3V3 and GND before applying power.
+4. **Wire the screen.** Connect the male ends to J1 and the female ends to the display header. Match each signal using the table below. Pin 1 is ground. Keep the leads clear of screw bosses and the keys.
+5. **Test before closing.** Upload the sketch and follow the checks below. Unplug USB before adjusting wiring. Install the M3 inserts in the printed bosses. Seat the display in the angled opening and the PCB on its mounting posts. Dry-fit the short and long screws against the assembly and use the length that engages each insert without bottoming out. Fit the cover and press on the keycaps.
 
+### Display wiring
 
--2.25in TFT Screen for displaying the time of course
+The PCB routes the clock to D9. The sketch uses software SPI to follow that routing. D9 is also a boot strap pin, so the module must allow it to stay high during reset.
 
+| J1 | TFT pin | XIAO |
+|---:|---|---|
+| 1 | GND | GND |
+| 2 | VCC | 3V3 |
+| 3 | SCL / SPI clock | D9 |
+| 4 | SDA / MOSI | D10 |
+| 5 | RESET | D8 |
+| 6 | D/C | D4 |
+| 7 | CS | D5 |
+| 8 | BLK control | D6 |
 
+SW1 through SW4 connect D0 through D3 to ground. BZ1 uses D7. Use the XIAO board labels, which differ from raw GPIO numbers.
 
+## Firmware and first boot
 
--Passive 3.3v Buzzer for the sound
+1. In Arduino IDE, install **esp32 by Espressif Systems** through Boards Manager and select **XIAO_ESP32C3**. Install **Adafruit GFX Library** and **Adafruit ST7735 and ST7789 Library** with their dependencies in Library Manager.
+2. Open [clock_firmware.ino](Firmware/clock_firmware.ino). Accept the IDE prompt to create a matching sketch folder if needed. Connect USB-C, select the board port and upload.
+3. The expected screen shows 12:00:00 and a disabled 07:00 alarm. Check all four edges of the 284 × 76 image. Rotation, panel offsets, colors and buzzer volume still need a physical check.
+4. Press **SW1** to cycle through clock hours, clock minutes, alarm hours, alarm minutes and normal display. **SW2** increases the selected field and **SW3** decreases it. **SW4** returns to the normal display or toggles the alarm when already there.
+5. Set the alarm one minute ahead, return to normal and enable it. At the minute boundary, check for a pulsing tone and the WAKE UP message. Any key silences it for the day. Press SW4 again in normal mode to disable it.
 
+Timekeeping uses the controller timer. The clock may drift and loses its settings when unplugged. The alarm only triggers in normal display mode.
 
+## Board and enclosure views
 
--60 degree angled display
-
-
-
-
-## PCB Schematics
 <img width="1123" height="674" alt="Captură de ecran 2026-10-17 223303" src="https://github.com/user-attachments/assets/28b49d7e-8888-46c5-8535-8cff021fca04" />
+
 <img width="1183" height="781" alt="Captură de ecran 2026-10-17 223756" src="https://github.com/user-attachments/assets/14c901c2-40b0-4662-820c-11f3930e5ff5" />
+
 <img width="1005" height="702" alt="Captură de ecran 2026-10-18 182551" src="https://github.com/user-attachments/assets/9272009d-acc9-4ddc-b274-dd93e06de209" />
-
-
-## Bill of Materials (BOM)
-
-| Qty | Item | Description | Unit Price | Vendor / Source Link |
-| :---: | :--- | :--- | :---: | :---: |
-| **1x** | **Seeed XIAO ESP32-C3** | Microcontroller with Wi-Fi & Bluetooth 5.0 | $4.90 | [Seeed Studio](https://www.seeedstudio.com/XIAO-ESP32C3-p-5432.html) |
-| **1x** | **2.25" TFT Screen** | ST7789 / ST779 SPI Color LCD Display | $4.98 | [BuyDisplay](https://www.buydisplay.com/2-25-inch-tft-serial-spi-76x284-lcd-display-module-w-st7789p3) |
-| **4x** | **MX-Style Switches** | Mechanical Switches (Cherry MX Kalih) |       $0.69|[Adafruit.com](https://www.adafruit.com/product/4954) |
-| **4x** | **White Blank DSA Keycaps** | PBT/ABS Keycaps with DSA profile (1U size) | $1.12 | [Aliexpress](https://www.aliexpress.com/item/1005006630893542.html?spm=a2g0n.productlist.0.0.4dcb95aevn4kQA&browser_id=f6bafa236142433da55aa4817c87d980&aff_trace_key=b9ecc1b3d9624e0fb9b8902c3478ecb3-1794142533671-07167-_c3D6u7vN&aff_platform=msite&m_page_id=pqhpiwyst8cavher1a1cf0484c696894e1d660077c&gclid=&pdp_ext_f=%7B%22order%22%3A%22184%22%2C%22eval%22%3A%221%22%2C%22fromPage%22%3A%22search%22%7D&pdp_npi=6%40dis%21RON%211.36%211.36%21%21%211.82%211.82%21%400b88489417944745422386968e0fe3%2112000037875052570%21sea%21RO%210%21X%211%210%21n_tag%3A-29919%3Bd%3A5bd3786c%3Bm03_new_user%3A-29895&algo_pvid=a6524135-7812-4287-90df-acee4d81b9f0&utparam-url=scene%3Asearch%7Cquery_from%3A%7Cx_object_id%3A1005006630893542%7C_p_origin_prod%3A) |
-| **1x** | **3.3V Piezo Buzzer** | Active or Passive 3.3V Buzzer Module | $1.06 | [Aliexpress](https://www.aliexpress.com/item/1005013476741919.html?spm=a2g0n.productlist.0.0.3ac51d1d70qIUs&browser_id=f6bafa236142433da55aa4817c87d980&aff_trace_key=b9ecc1b3d9624e0fb9b8902c3478ecb3-1794142533671-07167-_c3D6u7vN&aff_platform=msite&m_page_id=pqhpiwyst8cavher1a1cf08f17fe169d4851fadeee&gclid=&pdp_ext_f=%7B%22order%22%3A%22-1%22%2C%22spu_best_type%22%3A%22price%22%2C%22eval%22%3A%221%22%2C%22fromPage%22%3A%22search%22%7D&pdp_npi=6%40dis%21RON%213.04%215.11%21%21%214.05%216.81%21%400b0fed2b17944748322285352e0d28%2112000061280568833%21sea%21RO%210%21X%211%210%21n_tag%3A-29919%3Bd%3A5bd3786c%3Bm03_new_user%3A-29895&algo_pvid=473a6041-78ad-45b5-87e2-5ffa6cb00b03&utparam-url=scene%3Asearch%7Cquery_from%3A%7Cx_object_id%3A1005013476741919%7C_p_origin_prod%3A) |
-| **1x** | **Jumper Wires (Female-Female)** | 20cm Dupont cables (pack or individual strands) | $2.19 (pack) | [AliExpress](https://www.aliexpress.com/item/1005006754560696.html?spm=a2g0n.productlist.0.0.686bc0f8WaMgm8&browser_id=f6bafa236142433da55aa4817c87d980&aff_trace_key=b9ecc1b3d9624e0fb9b8902c3478ecb3-1794142533671-07167-_c3D6u7vN&aff_platform=msite&m_page_id=pqhpiwyst8cavher1a1d03cc8d524455db159135d6&gclid=&pdp_ext_f=%7B%22order%22%3A%22925%22%2C%22eval%22%3A%221%22%2C%22fromPage%22%3A%22search%22%7D&pdp_npi=6%40dis%21RON%2120.85%2120.85%21%21%2127.81%2127.80%21%4021038b2f17944950068957368e0f13%2112000038195584118%21sea%21RO%210%21X%211%210%21n_tag%3A-29919%3Bd%3A5bd3786c%3Bm03_new_user%3A-29895&algo_pvid=6dc8faeb-3f56-4811-864f-b5536e843142&utparam-url=scene%3Asearch%7Cquery_from%3A%7Cx_object_id%3A1005006754560696%7C_p_origin_prod%3A&search_p4p_id=202611120650064483782176382080000211485_1) |
-| **8x** | **Heat-Set Inserts M3x5x4** | Brass threaded inserts for 3D prints (M3 inner, 5mm OD, 4mm L) | $0.11 | [CNC Kitchen](https://cnckitchen.store/products/made-for-voron-gewindeeinsatz-threaded-insert-m3x5x4-100-stk-pcs) |
-| **4x** | **Screw M3x8mm** | M3 Button/Socket Head Cap Screws | $1.22  | [Bambu Lab](https://eu.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs?srsltid=AYCX9vKYVgUzxCiqwXrXZNEc4Cc6yveX-dmWqXt5I9FvBIE3AEr04nx1&id=48671486935388)  |
-| **4x** | **Screw M3x16mm** | M3 Button/Socket Head Cap Screws | $1.22  | [Bambu Lab](https://eu.store.bambulab.com/products/m3-button-head-cap-machine-screws-bhcs?srsltid=AYCX9vJBDLkOy5zc--5BTCBXapK7u9c55hmlFBED_ZB8JgY1bNBfUbOQ&id=48671487066460)|
-
-> **Total Cost:** $31 (excluding bulk hardware packs and shipping).
-
-
-## Firmware
-The firmware is made in in INO that's all I can tell you , I'm very begginer to this so you can just Google it . Psst I recommend Claude 
-
-## Repository Structure
-
-```
-Minimalistic-Alarm-Clock/
-├── README.md
-├── LICENSE
-├── CAD/
-│   ├──Alarm_Clock_Assembly.step  # full assembly
-│   ├──Clock_Base.step
-│   └── Clock_Top.step
-├── PCB/
-│   ├── clock.kicad_pro
-│   ├── clock.kicad_sch
-│   ├── clock.kicad_pcb
-│   ├── Alarm_Clock_3D.step
-│   └── Gerbers/
-└── firmware/
-│   └── clock_firmware
-│
-└── production/
-    ├── Clock_Base.stl
-    ├── Clock_Top.stl
-    └──Gerbers.zip
-
-```
-
-
-## License
-
-This project is released under the MIT License -- see in the repo files
 
 ## Credits
 
-- Built for [Hack Club's Phantom](https://phantom.hackclub.com) YSWS program
-- Designed by [iloveadrenaline](https://github.com/iloveadrenaline)
-- The software was made with minimal use of Antrophic Claude and with Google Gemini
-  Peace out
+Designed by [iloveadrenaline](https://github.com/iloveadrenaline) for [Hack Club Phantom](https://phantom.hackclub.com). The original sketch used Claude and Gemini. ChatGPT helped revise the BOM, documentation and firmware, including the SPI display driver integration and clock controls.
 
-
-
-
-
-
+MIT license.

@@ -1,233 +1,110 @@
+// Minimalistic Alarm Clock — Seeed Studio XIAO ESP32C3, Arduino ESP32 core.
+// Use board aliases (D0 = GPIO2). J1 is wired for software SPI.
 #include <Arduino.h>
-#include <Wire.h>
 #include <Adafruit_GFX.h>
-#include <Adafruit_SSD1306.h> // Change to Adafruit_SH1106.h if your OLED uses SH1106
+#include <Adafruit_ST7789.h>
 
-// --- PIN DEFINITIONS (Based on your Schematic) ---
-#define PIN_SW1  0  // D0
-#define PIN_SW2  1  // D1
-#define PIN_SW3  2  // D2
-#define PIN_SW4  3  // D3
+const uint8_t keys[] = {D0, D1, D2, D3};
+const uint8_t piezo = D7, backlight = D6;
+Adafruit_ST7789 tft(D5, D4, D10, D9, D8); // CS, DC, MOSI, SCLK, RESET
+enum Mode { RUN, CLOCK_H, CLOCK_M, ALARM_H, ALARM_M };
+Mode mode = RUN;
+uint32_t secondsToday = 12UL * 3600, tick = 0;
+uint16_t alarmMinute = 7 * 60;
+bool armed = false, ringing = false, sounding = false, dirty = true;
 
-#define PIN_SCL  4  // D4 (OLED SCL / I2C Clock)
-#define PIN_SDA  8  // D8 (OLED SDA / I2C Data)
-#define PIN_BZ1  7  // D7 (Passive Buzzer)
+void advanceClock(uint32_t now) {
+  while (uint32_t(now - tick) >= 1000) {
+    tick += 1000;
+    secondsToday = (secondsToday + 1) % 86400UL;
+    if (armed && mode == RUN && secondsToday == 60UL * alarmMinute)
+      ringing = true;
+    dirty = true;
+  }
+}
 
-// OLED display settings
-#define SCREEN_WIDTH 128
-#define SCREEN_HEIGHT 64
-#define OLED_RESET    -1 
-Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
+void pressKey(uint8_t key) {
+  dirty = true;
+  if (ringing) {
+    ringing = false;  // Keep the daily alarm armed.
+    return;
+  }
+  if (key == 0) {
+    mode = Mode((int(mode) + 1) % 5);
+  } else if (key == 3) {
+    if (mode == RUN) armed = !armed;
+    else mode = RUN;
+  } else if (mode != RUN) {
+    bool editClock = mode == CLOCK_H || mode == CLOCK_M;
+    int value = editClock ? secondsToday / 60 : alarmMinute;
+    int h = value / 60, m = value % 60, change = key == 1 ? 1 : -1;
+    if (mode == CLOCK_H || mode == ALARM_H) h = (h + change + 24) % 24;
+    else m = (m + change + 60) % 60;
+    if (editClock) {
+      secondsToday = (h * 60UL + m) * 60UL;
+      tick = millis();
+    } else alarmMinute = h * 60 + m;
+  }
+}
 
-// --- TIME & ALARM VARIABLES ---
-int hours = 12;
-int minutes = 0;
-int seconds = 0;
+void readKeys(uint32_t now) {
+  static bool raw[4] = {}, stable[4] = {};
+  static uint32_t changed[4] = {};
+  for (uint8_t i = 0; i < 4; ++i) {
+    bool down = digitalRead(keys[i]) == LOW;
+    if (down != raw[i]) {
+      raw[i] = down;
+      changed[i] = now;
+    }
+    if (stable[i] != down && uint32_t(now - changed[i]) >= 30) {
+      stable[i] = down;
+      if (down) pressKey(i);
+    }
+  }
+}
 
-int alarmHours = 7;
-int alarmMinutes = 0;
-bool alarmEnabled = true;
-bool alarmTriggered = false;
-
-// Millis tracking for internal clock
-unsigned long previousMillis = 0;
-const long interval = 1000; // 1 second
-
-// UI States
-enum State {
-  STATE_NORMAL,
-  STATE_SET_TIME,
-  STATE_SET_ALARM
-};
-State currentState = STATE_NORMAL;
-int editCursor = 0; // 0: Hours, 1: Minutes
+void drawClock() {
+  const char *labels[] = {"TIME", "SET CLOCK H", "SET CLOCK M", "SET ALARM H", "SET ALARM M"};
+  char line[32];
+  tft.setTextSize(2);
+  tft.setCursor(4, 2);
+  tft.setTextColor(ST77XX_CYAN, ST77XX_BLACK);
+  snprintf(line, sizeof(line), "%-12s %02u:%02u %s", ringing ? "WAKE UP!" : labels[mode],
+           unsigned(alarmMinute / 60), unsigned(alarmMinute % 60), armed ? "ON " : "OFF");
+  tft.print(line);
+  tft.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
+  tft.setTextSize(5);
+  tft.setCursor(22, 27);
+  snprintf(line, sizeof(line), "%02u:%02u:%02u", unsigned(secondsToday / 3600),
+           unsigned(secondsToday / 60 % 60), unsigned(secondsToday % 60));
+  tft.print(line);
+  dirty = false;
+}
 
 void setup() {
-  // Initialize Serial for debugging (optional)
-  Serial.begin(115200);
-
-  // Initialize Pins
-  pinMode(PIN_SW1, INPUT_PULLUP);
-  pinMode(PIN_SW2, INPUT_PULLUP);
-  pinMode(PIN_SW3, INPUT_PULLUP);
-  pinMode(PIN_SW4, INPUT_PULLUP);
-  pinMode(PIN_BZ1, OUTPUT);
-
-  // Initialize I2C with custom pins for XIAO ESP32-C3
-  Wire.begin(PIN_SDA, PIN_SCL);
-
-  // Initialize OLED Display
-  if(!display.begin(SSD1306_SWITCHCAPVCC, 0x3C)) { 
-    Serial.println(F("SSD1306 allocation failed"));
-    for(;;);
-  }
-  
-  display.clearDisplay();
-  display.setTextSize(1);
-  display.setTextColor(SSD1306_WHITE);
-  display.setCursor(0,0);
-  display.print("XIAO Clock Initialized");
-  display.display();
-  delay(1000);
+  for (uint8_t pin : keys) pinMode(pin, INPUT_PULLUP);
+  pinMode(piezo, OUTPUT);
+  digitalWrite(piezo, LOW);
+  pinMode(backlight, OUTPUT);
+  digitalWrite(backlight, LOW);
+  tft.init(76, 284);
+  tft.setRotation(1);
+  tft.setTextWrap(false);
+  tft.fillScreen(ST77XX_BLACK);
+  digitalWrite(backlight, HIGH);
+  tick = millis();
 }
 
 void loop() {
-  handleTimekeeping();
-  handleButtons();
-  checkAlarm();
-  updateDisplay();
-}
-
-// --- TIMEKEEPING ---
-void handleTimekeeping() {
-  unsigned long currentMillis = millis();
-  if (currentMillis - previousMillis >= interval) {
-    previousMillis = currentMillis;
-    seconds++;
-    if (seconds >= 60) {
-      seconds = 0;
-      minutes++;
-      if (minutes >= 60) {
-        minutes = 0;
-        hours++;
-        if (hours >= 24) {
-          hours = 0;
-        }
-      }
-    }
+  uint32_t now = millis();
+  advanceClock(now);
+  readKeys(now);
+  bool beep = ringing && (now / 500) % 2 == 0;
+  if (beep != sounding) {
+    if (beep) tone(piezo, 4000);
+    else noTone(piezo);
+    sounding = beep;
   }
-}
-
-// --- BUTTON HANDLING ---
-/* 
-   SW1 (D0): Mode / Select (Cycles Normal -> Set Time -> Set Alarm)
-   SW2 (D1): Increment / Value Up (+)
-   SW3 (D2): Decrement / Value Down (-)
-   SW4 (D3): Snooze / Stop Alarm / Toggle Alarm On/Off
-*/
-void handleButtonPress(int button) {
-  switch (currentState) {
-    case STATE_NORMAL:
-      if (button == 1) { // SW1: Switch to Set Time mode
-        currentState = STATE_SET_TIME;
-        editCursor = 0;
-      } else if (button == 4) { // SW4: Toggle Alarm On/Off
-        alarmEnabled = !alarmEnabled;
-        if (alarmTriggered) {
-          alarmTriggered = false; // Stop active alarm
-          noTone(PIN_BZ1);
-        }
-      }
-      break;
-
-    case STATE_SET_TIME:
-      if (button == 1) { // SW1: Move cursor or exit
-        editCursor++;
-        if (editCursor > 1) {
-          currentState = STATE_SET_ALARM; // Move to set alarm next
-          editCursor = 0;
-        }
-      } else if (button == 2) { // SW2: Increment (+<h4>)
-        if (editCursor == 0) hours = (hours + 1) % 24;
-        else if (editCursor == 1) minutes = (minutes + 1) % 60;
-      } else if (button == 3) { // SW3: Decrement (-)
-        if (editCursor == 0) hours = (hours - 1 + 24) % 24;
-        else if (editCursor == 1) minutes = (minutes - 1 + 60) % 60;
-      } else if (button == 4) { // SW4: Quick exit back to normal
-        currentState = STATE_NORMAL;
-      }
-      break;
-
-    case STATE_SET_ALARM:
-      if (button == 1) { // SW1: Return to Normal mode
-        currentState = STATE_NORMAL;
-      } else if (button == 2) { // SW2: Increment Alarm
-        if (editCursor == 0) alarmHours = (alarmHours + 1) % 24;
-        else if (editCursor == 1) alarmMinutes = (alarmMinutes + 1) % 60;
-      } else if (button == 3) { // SW3: Decrement Alarm
-        if (editCursor == 0) alarmHours = (alarmHours - 1 + 24) % 24;
-        else if (editCursor == 1) alarmMinutes = (alarmMinutes - 1 + 60) % 60;
-      } else if (button == 4) { // SW4: Toggle Alarm Hour/Minute cursor
-        editCursor = (editCursor + 1) % 2;
-      }
-      break;
-  }
-}
-
-// Simple debounce and button reader
-void handleButtons() {
-  static unsigned long lastDebounceTime = 0;
-  unsigned long debounceDelay = 200;
-
-  if (millis() - lastDebounceTime > debounceDelay) {
-    if (digitalRead(PIN_SW1) == LOW) { lastDebounceTime = millis(); handleButtonPress(1); }
-    else if (digitalRead(PIN_SW2) == LOW) { lastDebounceTime = millis(); handleButtonPress(2); }
-    else if (digitalRead(PIN_SW3) == LOW) { lastDebounceTime = millis(); handleButtonPress(3); }
-    else if (digitalRead(PIN_SW4) == LOW) { lastDebounceTime = millis(); handleButtonPress(4); }
-  }
-}
-
-// --- ALARM & BUZZER LOGIC ---
-void checkAlarm() {
-  if (alarmEnabled && !alarmTriggered) {
-    if (hours == alarmHours && minutes == alarmMinutes && seconds == 0) {
-      alarmTriggered = true;
-    }
-  }
-
-  // Play buzzer pattern if alarm is triggered
-  if (alarmTriggered) {
-    // Simple beep pattern using passive buzzer
-    unsigned long currentMillis = millis();
-    if ((currentMillis / 500) % 2 == 0) {
-      tone(PIN_BZ1, 1000); // 1kHz tone
-    } else {
-      noTone(PIN_BZ1);
-    }
-  }
-}
-
-// --- DISPLAY ROUTINE ---
-void updateDisplay() {
-  display.clearDisplay();
-
-  // Header / Status bar
-  display.setTextSize(1);
-  display.setCursor(0, 0);
-  if (currentState == STATE_NORMAL) {
-    display.print(alarmEnabled ? "ALARM: ON" : "ALARM: OFF");
-  } else if (currentState == STATE_SET_TIME) {
-    display.print("> SET TIME <");
-  } else if (currentState == STATE_SET_ALARM) {
-    display.print("> SET ALARM <");
-  }
-
-  // Draw Time (Large text)
-  display.setTextSize(2);
-  display.setCursor(10, 20);
-  if (hours < 10) display.print("0");
-  display.print(hours);
-  display.print(":");
-  if (minutes < 10) display.print("0");
-  display.print(minutes);
-  display.print(":");
-  if (seconds < 10) display.print("0");
-  display.print(seconds);
-
-  // Draw Alarm Info at bottom
-  display.setTextSize(1);
-  display.setCursor(0, 50);
-  display.print("Alarm: ");
-  if (alarmHours < 10) display.print("0");
-  display.print(alarmHours);
-  display.print(":");
-  if (alarmMinutes < 10) display.print("0");
-  display.print(alarmMinutes);
-
-  if (alarmTriggered) {
-    display.setCursor(75, 50);
-    display.print("[WAKE UP!]");
-  }
-
-  display.display();
+  if (dirty) drawClock();
+  delay(2);
 }
