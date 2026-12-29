@@ -12,7 +12,7 @@ A four-key desk clock with a 60° display, designed around the Seeed XIAO ESP32C
 
 [CSV with the same prices and quantities](bill_of_materials.csv) · One clock · Delivery to Romania
 
-**Subtotal for priced items, shipping and taxes — USD 52.97 plus RON 30.19.** This includes the combined JLC quote and the RON 17.00 FANbox rate for screws. The final total still depends on shipping from RepRapMania, Seeed, BuyDisplay and Adafruit and any additional charges from those suppliers.
+**Subtotal for priced items, shipping and taxes — USD 61.34 plus RON 44.19.** The BuyDisplay quote totals USD 13.20 including 4PX shipping and import charges. Domestic shipping assumes prepaid GLS locker delivery for RepRapMania (RON 14.00) and FANbox pickup for Filetul (RON 17.00). Shipping from Seeed and Adafruit and any additional fees remain pending.
 
 | Supplier | Item | Purchase unit | Qty | Currency | Unit price | Line total |
 | ---|---|---|---:|---|---:|---: |
@@ -26,9 +26,9 @@ A four-key desk clock with a 60° display, designed around the Seeed XIAO ESP32C
 | Filetul | [DIN 7985 M3×8 PH1](https://filetul.ro/surub-cu-cap-bombat/16418-surub-cu-cap-bombat-si-locas-cruciform-din-7985-otel-inoxidabil-a2-m3x8-ph1.html) | 1 screw | 4 | RON | 0.11 | 0.44 |
 | Filetul | [DIN 7985 M3×16 PH1](https://filetul.ro/surub-cu-cap-bombat/13697-surub-cu-cap-bombat-si-locas-cruciform-din-7985-otel-inoxidabil-a2-m3x16-ph1.html) | 1 screw | 4 | RON | 0.14 | 0.56 |
 | Filetul | [Shipping to Romania](https://filetul.ro/content/11-metode-de-livrare) | FANbox pickup | 1 | RON | 17.00 | 17.00 |
-| RepRapMania | [Shipping to Romania](https://www.reprapmania.ro/info/transport-si-livrare) | GLS locker prepaid | 1 | RON | Pending | Pending |
+| RepRapMania | [Shipping to Romania](https://www.reprapmania.ro/info/transport-si-livrare) | GLS locker prepaid | 1 | RON | 14.00 | 14.00 |
 | Seeed | [Shipping to Romania](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) | 1 order | 1 | USD | Pending | Pending |
-| BuyDisplay | [Shipping to Romania](https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi) | 1 order | 1 | USD | Pending | Pending |
+| BuyDisplay | [Shipping to Romania](https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi) | 4PX Priority Registered Mail (duties and taxes included) | 1 | USD | 8.37 | 8.37 |
 | Adafruit | [Shipping to Romania](https://www.adafruit.com/shipping) | 1 order | 1 | USD | Pending | Pending |
 | JLCPCB | [90 × 62 mm PCB](https://jlcpcb.com/quote) | 5 boards (use 1) | 1 | USD | 2.00 | 2.00 |
 | JLC3DP | [Clock_Top.stl](https://github.com/iloveadrenaline/Minimalistic-Alarm-Clock/blob/main/Production/Clock_Top.stl) | White 9600 resin | 1 | USD | 2.22 | 2.22 |
