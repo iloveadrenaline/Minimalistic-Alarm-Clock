@@ -1,24 +1,23 @@
 Supplier,Item,Purchase unit,Qty,Currency,Unit price,Line total,Source
-Seeed,XIAO ESP32C3,1 board,1,USD,4.90,4.90,https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html
+DigiKey,Seeed XIAO ESP32C3 (113991054),1 board,1,RON,24.28,24.28,https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/113991054/16652880
+DigiKey,Kailh Blue clicky MX (Adafruit 5123),1 switch,4,RON,4.28,17.12,https://www.digikey.ro/ro/products/detail/adafruit-industries-llc/5123/14617350
+DigiKey,Translucent MX caps (Adafruit 4956),10 pack (use 4),1,RON,22.29,22.29,https://www.digikey.ro/ro/products/detail/adafruit-industries-llc/4956/13997776
+DigiKey,TDK PS1240P02BT passive piezo,1 piezo (cut tape),1,RON,3.46,3.46,https://www.digikey.ro/ro/products/detail/tdk/PS1240P02BT/935924
+DigiKey,3-inch M/F leads (Adafruit 1953),20 pack (use 8),1,RON,9.25,9.25,https://www.digikey.ro/ro/products/detail/adafruit-industries-llc/1953/7241478
+DigiKey,Shipping to Romania,1 standard order below RON 380,1,RON,90.00,90.00,https://www.digikey.ro/en/help-support/delivery-information/delivery-time-and-cost
 BuyDisplay,ER-TFTM2.25-1 with header,1 module,1,USD,4.83,4.83,https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi
-Adafruit,Kailh Black MX linear switch,1 switch,4,USD,0.95,3.80,https://www.adafruit.com/product/5124
-Adafruit,Translucent MX caps,10 pack (use 4),1,USD,4.95,4.95,https://www.adafruit.com/product/4956
-Adafruit,PS1240 passive piezo,1 piezo,1,USD,1.50,1.50,https://www.adafruit.com/product/160
-Adafruit,75 mm male-to-female leads,20 pack (use 8),1,USD,1.95,1.95,https://www.adafruit.com/product/1953
 RepRapMania,M3×5×4 inserts,25 pack (use 8),1,RON,12.19,12.19,https://www.reprapmania.ro/cumpara/piulite-inserabile-m3xd5-0xl4-0-mm-pachet-25-bucati-1982
 Filetul,DIN 7985 M3×8 PH1,1 screw,4,RON,0.11,0.44,https://filetul.ro/surub-cu-cap-bombat/16418-surub-cu-cap-bombat-si-locas-cruciform-din-7985-otel-inoxidabil-a2-m3x8-ph1.html
 Filetul,DIN 7985 M3×16 PH1,1 screw,4,RON,0.14,0.56,https://filetul.ro/surub-cu-cap-bombat/13697-surub-cu-cap-bombat-si-locas-cruciform-din-7985-otel-inoxidabil-a2-m3x16-ph1.html
 Filetul,Shipping to Romania,FANbox pickup,1,RON,17.00,17.00,https://filetul.ro/content/11-metode-de-livrare
 RepRapMania,Shipping to Romania,GLS locker prepaid,1,RON,14.00,14.00,https://www.reprapmania.ro/info/transport-si-livrare
-Seeed,Shipping to Romania,1 order,1,USD,Pending,Pending,https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html
 BuyDisplay,Shipping to Romania,4PX Priority Registered Mail (duties and taxes included),1,USD,8.37,8.37,https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi
-Adafruit,Shipping to Romania,1 order,1,USD,Pending,Pending,https://www.adafruit.com/shipping
 JLCPCB,90 × 62 mm PCB,5 boards (use 1),1,USD,2.00,2.00,https://jlcpcb.com/quote
 JLC3DP,Clock_Top.stl,White 9600 resin,1,USD,2.22,2.22,https://github.com/iloveadrenaline/Minimalistic-Alarm-Clock/blob/main/Production/Clock_Top.stl
 JLC3DP,Clock_Base.stl,White 9600 resin,1,USD,3.16,3.16,https://github.com/iloveadrenaline/Minimalistic-Alarm-Clock/blob/main/Production/Clock_Base.stl
 JLC,Shipping to Romania,EuroPacket DDP combined,1,USD,18.27,18.27,https://jlcpcb.com/
 JLC,Customs duties and taxes,Combined checkout,1,USD,5.39,5.39,https://jlcpcb.com/
-Checkout,Additional taxes and fees,Other suppliers only,1,,Pending,Pending,https://www.adafruit.com/shipping
-,Priced lines only,,,USD,,61.34,
-,Priced lines only,,,RON,,44.19,
+Checkout,DigiKey VAT and import charges,Confirm at checkout or delivery,1,RON,Pending,Pending,https://www.digikey.ro/en/help-support/delivery-information/delivery-time-and-cost
+,Priced lines only,,,USD,,44.24,
+,Priced lines only,,,RON,,210.59,
 ,Delivered total,,,,,Pending,

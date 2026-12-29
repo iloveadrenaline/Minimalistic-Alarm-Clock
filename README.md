@@ -12,34 +12,35 @@ A four-key desk clock with a 60° display, designed around the Seeed XIAO ESP32C
 
 [CSV with the same prices and quantities](bill_of_materials.csv) · One clock · Delivery to Romania
 
-**Subtotal for priced items, shipping and taxes — USD 61.34 plus RON 44.19.** The BuyDisplay quote totals USD 13.20 including 4PX shipping and import charges. Domestic shipping assumes prepaid GLS locker delivery for RepRapMania (RON 14.00) and FANbox pickup for Filetul (RON 17.00). Shipping from Seeed and Adafruit and any additional fees remain pending.
+**Subtotal before outstanding charges — USD 44.24 plus RON 210.59.** JLC and BuyDisplay account for USD 31.04 and USD 13.20 respectively. Filetul and RepRapMania add RON 44.19 including locker delivery. The remaining RON 166.40 is a provisional DigiKey catalogue calculation for one shipment to Romania.
+
+DigiKey parts total RON 76.40 before VAT. Standard shipping adds RON 90.00 for orders under RON 380. The prices below come from catalogue listings, not a confirmed cart. Check current stock, pricing, VAT and any import charges before ordering. Use Romania and RON for all five lines, including the [XIAO listing in the Romanian catalogue](https://www.digikey.ro/en/product-highlight/s/seeed/xiao-series-development-boards).
 
 | Supplier | Item | Purchase unit | Qty | Currency | Unit price | Line total |
 | ---|---|---|---:|---|---:|---: |
-| Seeed | [XIAO ESP32C3](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) | 1 board | 1 | USD | 4.90 | 4.90 |
+| DigiKey | [Seeed XIAO ESP32C3 (113991054)](https://www.digikey.com/en/products/detail/seeed-technology-co-ltd/113991054/16652880) | 1 board | 1 | RON | 24.28 | 24.28 |
+| DigiKey | [Kailh Blue clicky MX (Adafruit 5123)](https://www.digikey.ro/ro/products/detail/adafruit-industries-llc/5123/14617350) | 1 switch | 4 | RON | 4.28 | 17.12 |
+| DigiKey | [Translucent MX caps (Adafruit 4956)](https://www.digikey.ro/ro/products/detail/adafruit-industries-llc/4956/13997776) | 10 pack (use 4) | 1 | RON | 22.29 | 22.29 |
+| DigiKey | [TDK PS1240P02BT passive piezo](https://www.digikey.ro/ro/products/detail/tdk/PS1240P02BT/935924) | 1 piezo (cut tape) | 1 | RON | 3.46 | 3.46 |
+| DigiKey | [3-inch M/F leads (Adafruit 1953)](https://www.digikey.ro/ro/products/detail/adafruit-industries-llc/1953/7241478) | 20 pack (use 8) | 1 | RON | 9.25 | 9.25 |
+| DigiKey | [Shipping to Romania](https://www.digikey.ro/en/help-support/delivery-information/delivery-time-and-cost) | 1 standard order below RON 380 | 1 | RON | 90.00 | 90.00 |
 | BuyDisplay | [ER-TFTM2.25-1 with header](https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi) | 1 module | 1 | USD | 4.83 | 4.83 |
-| Adafruit | [Kailh Black MX linear switch](https://www.adafruit.com/product/5124) | 1 switch | 4 | USD | 0.95 | 3.80 |
-| Adafruit | [Translucent MX caps](https://www.adafruit.com/product/4956) | 10 pack (use 4) | 1 | USD | 4.95 | 4.95 |
-| Adafruit | [PS1240 passive piezo](https://www.adafruit.com/product/160) | 1 piezo | 1 | USD | 1.50 | 1.50 |
-| Adafruit | [75 mm male-to-female leads](https://www.adafruit.com/product/1953) | 20 pack (use 8) | 1 | USD | 1.95 | 1.95 |
 | RepRapMania | [M3×5×4 inserts](https://www.reprapmania.ro/cumpara/piulite-inserabile-m3xd5-0xl4-0-mm-pachet-25-bucati-1982) | 25 pack (use 8) | 1 | RON | 12.19 | 12.19 |
 | Filetul | [DIN 7985 M3×8 PH1](https://filetul.ro/surub-cu-cap-bombat/16418-surub-cu-cap-bombat-si-locas-cruciform-din-7985-otel-inoxidabil-a2-m3x8-ph1.html) | 1 screw | 4 | RON | 0.11 | 0.44 |
 | Filetul | [DIN 7985 M3×16 PH1](https://filetul.ro/surub-cu-cap-bombat/13697-surub-cu-cap-bombat-si-locas-cruciform-din-7985-otel-inoxidabil-a2-m3x16-ph1.html) | 1 screw | 4 | RON | 0.14 | 0.56 |
 | Filetul | [Shipping to Romania](https://filetul.ro/content/11-metode-de-livrare) | FANbox pickup | 1 | RON | 17.00 | 17.00 |
 | RepRapMania | [Shipping to Romania](https://www.reprapmania.ro/info/transport-si-livrare) | GLS locker prepaid | 1 | RON | 14.00 | 14.00 |
-| Seeed | [Shipping to Romania](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) | 1 order | 1 | USD | Pending | Pending |
 | BuyDisplay | [Shipping to Romania](https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi) | 4PX Priority Registered Mail (duties and taxes included) | 1 | USD | 8.37 | 8.37 |
-| Adafruit | [Shipping to Romania](https://www.adafruit.com/shipping) | 1 order | 1 | USD | Pending | Pending |
 | JLCPCB | [90 × 62 mm PCB](https://jlcpcb.com/quote) | 5 boards (use 1) | 1 | USD | 2.00 | 2.00 |
 | JLC3DP | [Clock_Top.stl](https://github.com/iloveadrenaline/Minimalistic-Alarm-Clock/blob/main/Production/Clock_Top.stl) | White 9600 resin | 1 | USD | 2.22 | 2.22 |
 | JLC3DP | [Clock_Base.stl](https://github.com/iloveadrenaline/Minimalistic-Alarm-Clock/blob/main/Production/Clock_Base.stl) | White 9600 resin | 1 | USD | 3.16 | 3.16 |
 | JLC | [Shipping to Romania](https://jlcpcb.com/) | EuroPacket DDP combined | 1 | USD | 18.27 | 18.27 |
 | JLC | [Customs duties and taxes](https://jlcpcb.com/) | Combined checkout | 1 | USD | 5.39 | 5.39 |
-| Checkout | [Additional taxes and fees](https://www.adafruit.com/shipping) | Other suppliers only | 1 |  | Pending | Pending |
+| Checkout | [DigiKey VAT and import charges](https://www.digikey.ro/en/help-support/delivery-information/delivery-time-and-cost) | Confirm at checkout or delivery | 1 | RON | Pending | Pending |
 
 ### Ordering notes
 
-- Order four individual linear switches. The keycap and wire prices cover whole packs. The leads go directly into J1, so a separate socket strip is optional and excluded. For a removable PCB connection use a [2.54 mm female strip](https://www.adafruit.com/product/598) instead and leave the leads intact.
+- Use four full-height MX switches. The proposed Blue switches click audibly, unlike the original linear Black switches. The keycap and wire prices cover whole packs. Solder the wires directly to J1. The Adafruit numbers identify the parts to buy through DigiKey.
 - Check PH1 head clearance against the printed recesses before buying. The threads and lengths match the original hardware, but the heads differ from low-profile TX10 screws. Prices assume four of each length can be purchased and FANbox is available.
 - The combined JLC checkout quote on 29 December 2026 was **USD 31.04**. It includes USD 7.38 for [five PCBs](Production/gerbers.zip) and both case pieces, USD 18.27 for EuroPacket shipping and USD 5.39 for duties and taxes. Shipping and taxes are counted once. Both prints use white 9600 resin with general sanding. Review the printing risk flags and confirm insert compatibility before ordering.
 - Confirm delivery and any minimum order values in each cart. Add only taxes and handling not already included. Keep the two currencies separate until the actual conversion rate is known. Tools and a USB-C data cable are reusable equipment outside the parts budget.
