@@ -12,9 +12,9 @@ A four-key desk clock with a 60° display, designed around the Seeed XIAO ESP32C
 
 [CSV with the same prices and quantities](bill_of_materials.csv) · One clock · Delivery to Romania
 
-**Subtotal before outstanding charges — USD 44.24 plus RON 210.59.** JLC and BuyDisplay account for USD 31.04 and USD 13.20 respectively. Filetul and RepRapMania add RON 44.19 including locker delivery. The remaining RON 166.40 is a provisional DigiKey catalogue calculation for one shipment to Romania.
+**Total including quoted shipping — USD 44.24 plus RON 215.03.** JLC and BuyDisplay account for USD 31.04 and USD 13.20 respectively. DigiKey accounts for RON 170.84 and the two domestic orders add RON 44.19 including locker delivery. Any additional VAT or import charges due on delivery are unconfirmed and excluded.
 
-DigiKey parts total RON 76.40 before VAT. Standard shipping adds RON 90.00 for orders under RON 380. The prices below come from catalogue listings, not a confirmed cart. Check current stock, pricing, VAT and any import charges before ordering. Use Romania and RON for all five lines, including the [XIAO listing in the Romanian catalogue](https://www.digikey.ro/en/product-highlight/s/seeed/xiao-series-development-boards).
+The DigiKey Romania cart on 29 December 2026 showed RON 80.84 for parts and RON 90.00 for shipping. The five individual prices below are catalogue references totaling RON 76.40. The RON 4.44 difference reconciles those prices with the cart subtotal. It is already included in RON 80.84. Use Romania and RON for all five lines, including the [XIAO listing in the Romanian catalogue](https://www.digikey.ro/en/product-highlight/s/seeed/xiao-series-development-boards).
 
 | Supplier | Item | Purchase unit | Qty | Currency | Unit price | Line total |
 | ---|---|---|---:|---|---:|---: |
@@ -23,7 +23,8 @@ DigiKey parts total RON 76.40 before VAT. Standard shipping adds RON 90.00 for o
 | DigiKey | [Translucent MX caps (Adafruit 4956)](https://www.digikey.ro/ro/products/detail/adafruit-industries-llc/4956/13997776) | 10 pack (use 4) | 1 | RON | 22.29 | 22.29 |
 | DigiKey | [TDK PS1240P02BT passive piezo](https://www.digikey.ro/ro/products/detail/tdk/PS1240P02BT/935924) | 1 piezo (cut tape) | 1 | RON | 3.46 | 3.46 |
 | DigiKey | [3-inch M/F leads (Adafruit 1953)](https://www.digikey.ro/ro/products/detail/adafruit-industries-llc/1953/7241478) | 20 pack (use 8) | 1 | RON | 9.25 | 9.25 |
-| DigiKey | [Shipping to Romania](https://www.digikey.ro/en/help-support/delivery-information/delivery-time-and-cost) | 1 standard order below RON 380 | 1 | RON | 90.00 | 90.00 |
+| DigiKey | Cart subtotal minus catalogue subtotal | 80.84 less 76.40 (not a fee) | 1 | RON | 4.44 | 4.44 |
+| DigiKey | [Shipping to Romania](https://www.digikey.ro/en/help-support/delivery-information/delivery-time-and-cost) | 1 combined shipment | 1 | RON | 90.00 | 90.00 |
 | BuyDisplay | [ER-TFTM2.25-1 with header](https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi) | 1 module | 1 | USD | 4.83 | 4.83 |
 | RepRapMania | [M3×5×4 inserts](https://www.reprapmania.ro/cumpara/piulite-inserabile-m3xd5-0xl4-0-mm-pachet-25-bucati-1982) | 25 pack (use 8) | 1 | RON | 12.19 | 12.19 |
 | Filetul | [DIN 7985 M3×8 PH1](https://filetul.ro/surub-cu-cap-bombat/16418-surub-cu-cap-bombat-si-locas-cruciform-din-7985-otel-inoxidabil-a2-m3x8-ph1.html) | 1 screw | 4 | RON | 0.11 | 0.44 |
@@ -36,7 +37,7 @@ DigiKey parts total RON 76.40 before VAT. Standard shipping adds RON 90.00 for o
 | JLC3DP | [Clock_Base.stl](https://github.com/iloveadrenaline/Minimalistic-Alarm-Clock/blob/main/Production/Clock_Base.stl) | White 9600 resin | 1 | USD | 3.16 | 3.16 |
 | JLC | [Shipping to Romania](https://jlcpcb.com/) | EuroPacket DDP combined | 1 | USD | 18.27 | 18.27 |
 | JLC | [Customs duties and taxes](https://jlcpcb.com/) | Combined checkout | 1 | USD | 5.39 | 5.39 |
-| Checkout | [DigiKey VAT and import charges](https://www.digikey.ro/en/help-support/delivery-information/delivery-time-and-cost) | Confirm at checkout or delivery | 1 | RON | Pending | Pending |
+| Checkout | [Any additional DigiKey VAT or import charges](https://www.digikey.ro/en/help-support/delivery-information/delivery-time-and-cost) | Confirm at checkout or delivery | 1 | RON | Pending | Pending |
 
 ### Ordering notes
 
