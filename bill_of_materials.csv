@@ -13,10 +13,12 @@ RepRapMania,Shipping to Romania,GLS locker prepaid,1,RON,Pending,Pending,https:/
 Seeed,Shipping to Romania,1 order,1,USD,Pending,Pending,https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html
 BuyDisplay,Shipping to Romania,1 order,1,USD,Pending,Pending,https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi
 Adafruit,Shipping to Romania,1 order,1,USD,Pending,Pending,https://www.adafruit.com/shipping
-JLCPCB,90 × 62 mm PCB,5 boards (use 1),1,USD,Pending,Pending,https://jlcpcb.com/quote
-JLC3DP,3D printing,1 base and 1 top,1,USD,Pending,Pending,https://jlc3dp.com/
-JLC,Shipping to Romania,PCB and case orders,1,USD,Pending,Pending,https://jlcpcb.com/
-Checkout,Additional taxes and fees,Only if excluded,1,,Pending,Pending,https://www.adafruit.com/shipping
-,Priced lines only,,,USD,,21.93,
+JLCPCB,90 × 62 mm PCB,5 boards (use 1),1,USD,2.00,2.00,https://jlcpcb.com/quote
+JLC3DP,Clock_Top.stl,White 9600 resin,1,USD,2.22,2.22,https://github.com/iloveadrenaline/Minimalistic-Alarm-Clock/blob/main/Production/Clock_Top.stl
+JLC3DP,Clock_Base.stl,White 9600 resin,1,USD,3.16,3.16,https://github.com/iloveadrenaline/Minimalistic-Alarm-Clock/blob/main/Production/Clock_Base.stl
+JLC,Shipping to Romania,EuroPacket DDP combined,1,USD,18.27,18.27,https://jlcpcb.com/
+JLC,Customs duties and taxes,Combined checkout,1,USD,5.39,5.39,https://jlcpcb.com/
+Checkout,Additional taxes and fees,Other suppliers only,1,,Pending,Pending,https://www.adafruit.com/shipping
+,Priced lines only,,,USD,,52.97,
 ,Priced lines only,,,RON,,30.19,
 ,Delivered total,,,,,Pending,

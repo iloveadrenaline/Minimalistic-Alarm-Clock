@@ -12,7 +12,7 @@ A four-key desk clock with a 60° display, designed around the Seeed XIAO ESP32C
 
 [CSV with the same prices and quantities](bill_of_materials.csv) · One clock · Delivery to Romania
 
-**Priced lines only: USD 21.93 and RON 30.19.** The RON subtotal includes the published 17 lei FANbox tariff for the screws. Parts alone are USD 21.93 and RON 13.19. These are listed prices in each shop’s currency. **Delivered total pending.** Blank costs marked Pending are excluded, never counted as free.
+**Subtotal for priced items, shipping and taxes — USD 52.97 plus RON 30.19.** This includes the combined JLC quote and the RON 17.00 FANbox rate for screws. The final total still depends on shipping from RepRapMania, Seeed, BuyDisplay and Adafruit and any additional charges from those suppliers.
 
 | Supplier | Item | Purchase unit | Qty | Currency | Unit price | Line total |
 | ---|---|---|---:|---|---:|---: |
@@ -30,16 +30,18 @@ A four-key desk clock with a 60° display, designed around the Seeed XIAO ESP32C
 | Seeed | [Shipping to Romania](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) | 1 order | 1 | USD | Pending | Pending |
 | BuyDisplay | [Shipping to Romania](https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi) | 1 order | 1 | USD | Pending | Pending |
 | Adafruit | [Shipping to Romania](https://www.adafruit.com/shipping) | 1 order | 1 | USD | Pending | Pending |
-| JLCPCB | [90 × 62 mm PCB](https://jlcpcb.com/quote) | 5 boards (use 1) | 1 | USD | Pending | Pending |
-| JLC3DP | [3D printing](https://jlc3dp.com/) | 1 base and 1 top | 1 | USD | Pending | Pending |
-| JLC | [Shipping to Romania](https://jlcpcb.com/) | PCB and case orders | 1 | USD | Pending | Pending |
-| Checkout | [Additional taxes and fees](https://www.adafruit.com/shipping) | Only if excluded | 1 |  | Pending | Pending |
+| JLCPCB | [90 × 62 mm PCB](https://jlcpcb.com/quote) | 5 boards (use 1) | 1 | USD | 2.00 | 2.00 |
+| JLC3DP | [Clock_Top.stl](https://github.com/iloveadrenaline/Minimalistic-Alarm-Clock/blob/main/Production/Clock_Top.stl) | White 9600 resin | 1 | USD | 2.22 | 2.22 |
+| JLC3DP | [Clock_Base.stl](https://github.com/iloveadrenaline/Minimalistic-Alarm-Clock/blob/main/Production/Clock_Base.stl) | White 9600 resin | 1 | USD | 3.16 | 3.16 |
+| JLC | [Shipping to Romania](https://jlcpcb.com/) | EuroPacket DDP combined | 1 | USD | 18.27 | 18.27 |
+| JLC | [Customs duties and taxes](https://jlcpcb.com/) | Combined checkout | 1 | USD | 5.39 | 5.39 |
+| Checkout | [Additional taxes and fees](https://www.adafruit.com/shipping) | Other suppliers only | 1 |  | Pending | Pending |
 
 ### Ordering notes
 
 - Order four individual linear switches. The keycap and wire prices cover whole packs. The leads go directly into J1, so a separate socket strip is optional and excluded. For a removable PCB connection use a [2.54 mm female strip](https://www.adafruit.com/product/598) instead and leave the leads intact.
 - Check PH1 head clearance against the printed recesses before buying. The threads and lengths match the original hardware, but the heads differ from low-profile TX10 screws. Prices assume four of each length can be purchased and FANbox is available.
-- Obtain the PCB quote with [gerbers.zip](Production/gerbers.zip), two copper layers and five copies. Quote both [base](Production/Clock_Base.stl) and [top](Production/Clock_Top.stl) at 1:1 in mm. Record combined shipping once or sum the separate rates if the supplier splits the orders.
+- The combined JLC checkout quote on 29 December 2026 was **USD 31.04**. It includes USD 7.38 for [five PCBs](Production/gerbers.zip) and both case pieces, USD 18.27 for EuroPacket shipping and USD 5.39 for duties and taxes. Shipping and taxes are counted once. Both prints use white 9600 resin with general sanding. Review the printing risk flags and confirm insert compatibility before ordering.
 - Confirm delivery and any minimum order values in each cart. Add only taxes and handling not already included. Keep the two currencies separate until the actual conversion rate is known. Tools and a USB-C data cable are reusable equipment outside the parts budget.
 
 ## Assembly
