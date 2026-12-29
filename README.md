@@ -10,39 +10,44 @@ A four-key desk clock with a 60° display, designed around the Seeed XIAO ESP32C
 
 ## Bill of materials
 
-**Estimated USD 109.00 delivered to Romania** = $56.21 for purchases and printing + $52.79 in shipping allowances. Each row budgets one purchase unit, even when only part of a pack is used. [Download the same figures as CSV](bill_of_materials.csv).
+[CSV with the same prices and quantities](bill_of_materials.csv) · One clock · Delivery to Romania
 
-| Item and source | Used per clock | Purchase unit | Est. USD |
-|---|---:|---|---:|
-| [XIAO ESP32C3](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) | 1 board | 1 board | $4.99 |
-| [ER-TFTM2.25-1 with pin header](https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi) | 1 module | 1 module | $4.83 |
-| [Kailh White MX switches](https://www.adafruit.com/product/4955) | 4 switches | 10 pack | $6.95 |
-| [Translucent MX keycaps](https://www.adafruit.com/product/4956) | 4 caps | 10 pack | $4.95 |
-| [PS1240 passive piezo](https://www.adafruit.com/product/160) | 1 piezo | 1 piezo | $1.50 |
-| [Female header 2.54 mm](https://www.adafruit.com/product/598) | 1 × 8 positions | 5 strips of 36 | $2.95 |
-| [Male-to-female leads 75 mm](https://www.adafruit.com/product/1953) | 8 leads | 20 pack | $1.95 |
-| [M3×5×4 brass inserts](https://cnckitchen.store/products/made-for-voron-gewindeeinsatz-threaded-insert-m3x5x4-100-stk-pcs) | 8 inserts | 100 pack | $10.89 |
-| [M3×8 low-head TX10](https://cnckitchen.store/products/schraube) | 4 screws | 25 pack | $6.60 |
-| [M3×16 low-head TX10](https://cnckitchen.store/products/schraube) | 4 screws | 25 pack | $6.60 |
-| [Clock PCB](https://jlcpcb.com/quote) | 1 board | 5-board estimate | $2.00 |
-| [Printed case](https://github.com/iloveadrenaline/Minimalistic-Alarm-Clock/tree/main/Production) | 1 top and 1 base | PLA allowance | $2.00 |
-| [Shipping to Romania – Seeed](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) | 1 order | allowance | $8.00 |
-| [Shipping to Romania – BuyDisplay](https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi) | 1 order | allowance | $8.00 |
-| [Shipping to Romania – Adafruit](https://www.adafruit.com/product/4955) | 1 order | allowance | $20.00 |
-| [Shipping to Romania – CNC Kitchen](https://cnckitchen.store/policies/shipping-policy) | 1 order | allowance | $9.79 |
-| [Shipping to Romania – PCB](https://jlcpcb.com/quote) | 1 order | allowance | $7.00 |
-| **Total incl. shipping** | | | **$109.00** |
+**Priced lines only: USD 21.93 and RON 30.19.** The RON subtotal includes the published 17 lei FANbox tariff for the screws. Parts alone are USD 21.93 and RON 13.19. These are listed prices in each shop’s currency. **Delivered total pending.** Blank costs marked Pending are excluded, never counted as free.
 
-These are planning figures. Shipping links lead to the relevant supplier or quote page. Check carts with a Romanian delivery address before ordering. Taxes, import fees and postal handling may add to the total. The CNC Kitchen allowance uses €1 ≈ $1.10, €9.90 per insert pack, €6 per screw pack as a baseline and €8.90 for shipping. Select both screw lengths separately and check the variant prices. The PCB and PLA amounts assume a standard small-board run and access to a printer. I assume a USB-C data cable, soldering tools and solder are available.
+| Supplier | Item | Purchase unit | Qty | Currency | Unit price | Line total |
+| ---|---|---|---:|---|---:|---: |
+| Seeed | [XIAO ESP32C3](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) | 1 board | 1 | USD | 4.90 | 4.90 |
+| BuyDisplay | [ER-TFTM2.25-1 with header](https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi) | 1 module | 1 | USD | 4.83 | 4.83 |
+| Adafruit | [Kailh Black MX linear switch](https://www.adafruit.com/product/5124) | 1 switch | 4 | USD | 0.95 | 3.80 |
+| Adafruit | [Translucent MX caps](https://www.adafruit.com/product/4956) | 10 pack (use 4) | 1 | USD | 4.95 | 4.95 |
+| Adafruit | [PS1240 passive piezo](https://www.adafruit.com/product/160) | 1 piezo | 1 | USD | 1.50 | 1.50 |
+| Adafruit | [75 mm male-to-female leads](https://www.adafruit.com/product/1953) | 20 pack (use 8) | 1 | USD | 1.95 | 1.95 |
+| RepRapMania | [M3×5×4 inserts](https://www.reprapmania.ro/cumpara/piulite-inserabile-m3xd5-0xl4-0-mm-pachet-25-bucati-1982) | 25 pack (use 8) | 1 | RON | 12.19 | 12.19 |
+| Filetul | [DIN 7985 M3×8 PH1](https://filetul.ro/surub-cu-cap-bombat/16418-surub-cu-cap-bombat-si-locas-cruciform-din-7985-otel-inoxidabil-a2-m3x8-ph1.html) | 1 screw | 4 | RON | 0.11 | 0.44 |
+| Filetul | [DIN 7985 M3×16 PH1](https://filetul.ro/surub-cu-cap-bombat/13697-surub-cu-cap-bombat-si-locas-cruciform-din-7985-otel-inoxidabil-a2-m3x16-ph1.html) | 1 screw | 4 | RON | 0.14 | 0.56 |
+| Filetul | [Shipping to Romania](https://filetul.ro/content/11-metode-de-livrare) | FANbox pickup | 1 | RON | 17.00 | 17.00 |
+| RepRapMania | [Shipping to Romania](https://www.reprapmania.ro/info/transport-si-livrare) | GLS locker prepaid | 1 | RON | Pending | Pending |
+| Seeed | [Shipping to Romania](https://www.seeedstudio.com/Seeed-XIAO-ESP32C3-p-5431.html) | 1 order | 1 | USD | Pending | Pending |
+| BuyDisplay | [Shipping to Romania](https://www.buydisplay.com/spi-tft-2-25-lcd-76x284-display-module-st7789-breakout-board-for-arduino-raspberry-pi) | 1 order | 1 | USD | Pending | Pending |
+| Adafruit | [Shipping to Romania](https://www.adafruit.com/shipping) | 1 order | 1 | USD | Pending | Pending |
+| JLCPCB | [90 × 62 mm PCB](https://jlcpcb.com/quote) | 5 boards (use 1) | 1 | USD | Pending | Pending |
+| JLC3DP | [3D printing](https://jlc3dp.com/) | 1 base and 1 top | 1 | USD | Pending | Pending |
+| JLC | [Shipping to Romania](https://jlcpcb.com/) | PCB and case orders | 1 | USD | Pending | Pending |
+| Checkout | [Additional taxes and fees](https://www.adafruit.com/shipping) | Only if excluded | 1 |  | Pending | Pending |
 
-For a lower-cost build, source the eight inserts and eight screws locally or share the packs. The linked low-head screws and translucent keycaps are proposed substitutes. Check head clearance and key travel in CAD. If the CNC Kitchen link opens the storefront, search for **VORON M3x5x4** (5 mm outside diameter, 4 mm length).
+### Ordering notes
+
+- Order four individual linear switches. The keycap and wire prices cover whole packs. The leads go directly into J1, so a separate socket strip is optional and excluded. For a removable PCB connection use a [2.54 mm female strip](https://www.adafruit.com/product/598) instead and leave the leads intact.
+- Check PH1 head clearance against the printed recesses before buying. The threads and lengths match the original hardware, but the heads differ from low-profile TX10 screws. Prices assume four of each length can be purchased and FANbox is available.
+- Obtain the PCB quote with [gerbers.zip](Production/gerbers.zip), two copper layers and five copies. Quote both [base](Production/Clock_Base.stl) and [top](Production/Clock_Top.stl) at 1:1 in mm. Record combined shipping once or sum the separate rates if the supplier splits the orders.
+- Confirm delivery and any minimum order values in each cart. Add only taxes and handling not already included. Keep the two currencies separate until the actual conversion rate is known. Tools and a USB-C data cable are reusable equipment outside the parts budget.
 
 ## Assembly
 
-1. **Check fit first.** Compare the [assembly](CAD/Alarm_Clock_Assembly.step) with the 30 × 63 mm [display module and pinout](https://www.buydisplay.com/download/manual/ER-TFTM2.25-1_Datasheet.pdf). Use the breakout with an eight-pin header, not the bare panel. Check clearance behind the tilted face, cable reach and the USB port. Print the [base](Production/Clock_Base.stl) and [top](Production/Clock_Top.stl) at actual size.
-2. **Make the board.** Inspect the outline, holes and copper in the fabricator preview before ordering [the Gerber ZIP](Production/gerbers.zip). Dry-fit all components. With power disconnected, align U1 by its GND and 3V3 pads and solder the XIAO to the matching pads. Fit an eight-position section of the female strip at J1. Sacrifice the adjacent position when trimming the strip.
+1. **Check fit first.** Compare the [assembly](CAD/Alarm_Clock_Assembly.step) with the 30 × 63 mm [display module and pinout](https://www.buydisplay.com/download/manual/ER-TFTM2.25-1_Datasheet.pdf). Use the breakout with an eight-pin header, not the bare panel. Check clearance behind the tilted face, cable reach and the USB port. Have the [base](Production/Clock_Base.stl) and [top](Production/Clock_Top.stl) printed at actual size.
+2. **Make the board.** Inspect the outline, holes and copper in the fabricator preview before ordering [the Gerber ZIP](Production/gerbers.zip). Dry-fit all components. With power disconnected, align U1 by its GND and 3V3 pads and solder the XIAO to the matching pads. Keep J1 free for the eight wires.
 3. **Fit the controls.** Align SW1–SW4 squarely with the cover before soldering. Match the passive piezo to BZ1 and verify the 7.6 mm pad spacing before fitting. Check for solder bridges and a short between 3V3 and GND before applying power.
-4. **Wire the screen.** Connect the male ends to J1 and the female ends to the display header. Match each signal using the table below. Pin 1 is ground. Keep the leads clear of screw bosses and the keys.
+4. **Wire the screen.** Check the cable length with the case open first. Keep the female ends for the display header. Cut off the male ends, strip and tin the wires, then solder each wire into its matching J1 hole. Leave slack and secure the wires against strain. Match each signal using the table below. Pin 1 is ground. Keep the leads clear of screw bosses and the keys.
 5. **Test before closing.** Upload the sketch and follow the checks below. Unplug USB before adjusting wiring. Install the M3 inserts in the printed bosses. Seat the display in the angled opening and the PCB on its mounting posts. Dry-fit the short and long screws against the assembly and use the length that engages each insert without bottoming out. Fit the cover and press on the keycaps.
 
 ### Display wiring
